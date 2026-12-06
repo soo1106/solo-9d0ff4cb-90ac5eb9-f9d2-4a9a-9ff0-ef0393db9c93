@@ -1,0 +1,19 @@
+services:
+  blockpool:
+    build: .
+    image: blockpool-api:local
+    container_name: blockpool-api
+    ports:
+      - "8000:8000"
+    environment:
+      # 块池上限固定（启动时确定），演示环境取小值便于打满
+      BLOCKPOOL_CAPACITY: "64"
+      # 单块固定 16 字节，方便手工构造 base64 演示
+      BLOCK_SIZE: "16"
+      BLOCKPOOL_DB_PATH: "/data/blockpool.db"
+    volumes:
+      - blockpool-data:/data
+    restart: unless-stopped
+
+volumes:
+  blockpool-data:
